@@ -36,21 +36,21 @@
         </div>
       </div>
 
-      <!-- 5 SLIDES NAVIGATION -->
-      <nav class="flex bg-slate-100 p-1 rounded-xl overflow-x-auto gap-1 no-scrollbar">
-        <button type="button" onclick="switchTab('home')" id="btn-home" class="tab-btn tab-active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+<!-- 5 SLIDES NAVIGATION (2 Clean Rows on Mobile, 1 Row on Desktop) -->
+      <nav class="grid grid-cols-6 lg:flex bg-slate-100 p-1.5 rounded-xl gap-1.5 w-full lg:w-auto mt-1 lg:mt-0">
+        <button type="button" onclick="switchTab('home')" id="btn-home" class="tab-btn tab-active col-span-2 lg:flex-initial text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           1. Voter Search
         </button>
-        <button type="button" onclick="switchTab('booths')" id="btn-booths" class="tab-btn text-slate-700 hover:text-[#071936] whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button type="button" onclick="switchTab('booths')" id="btn-booths" class="tab-btn col-span-2 lg:flex-initial text-slate-700 hover:text-[#071936] text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           2. All Booths (41)
         </button>
-        <button type="button" onclick="switchTab('nearest')" id="btn-nearest" class="tab-btn text-slate-700 hover:text-[#071936] whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button type="button" onclick="switchTab('nearest')" id="btn-nearest" class="tab-btn col-span-2 lg:flex-initial text-slate-700 hover:text-[#071936] text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           3. Nearest Booth
         </button>
-        <button type="button" onclick="switchTab('evoting')" id="btn-evoting" class="tab-btn text-slate-700 hover:text-[#071936] whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button type="button" onclick="switchTab('evoting')" id="btn-evoting" class="tab-btn col-span-3 lg:flex-initial text-slate-700 hover:text-[#071936] text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           4. E-Voting Guide
         </button>
-        <button type="button" onclick="switchTab('boothvoting')" id="btn-boothvoting" class="tab-btn text-slate-700 hover:text-[#071936] whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button type="button" onclick="switchTab('boothvoting')" id="btn-boothvoting" class="tab-btn col-span-3 lg:flex-initial text-slate-700 hover:text-[#071936] text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           5. Booth Voting Guide
         </button>
       </nav>
