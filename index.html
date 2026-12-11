@@ -11,14 +11,13 @@
     .manifesto-navy { background: linear-gradient(135deg, #071936 0%, #0f2c59 60%, #091e42 100%); }
     .manifesto-gold { background: linear-gradient(135deg, #c99b26 0%, #f3d46b 50%, #b88714 100%); }
     .manifesto-gold-text { color: #f3d46b; }
-    .manifesto-border { border-color: #d4af37; }
     .tricolor-bar { height: 4px; background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%); }
     .tab-active { background: linear-gradient(135deg, #071936 0%, #0f2c59 100%) !important; color: #f3d46b !important; box-shadow: 0 4px 12px rgba(7, 25, 54, 0.28); border: 1px solid #d4af37; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TRICOLOR ACCENT BAR (MATCHING MANIFESTO) -->
+  <!-- TRICOLOR ACCENT BAR -->
   <div class="tricolor-bar w-full"></div>
 
   <!-- TOP NAVIGATION -->
@@ -36,7 +35,7 @@
         </div>
       </div>
 
-<!-- 5 SLIDES NAVIGATION (2 Clean Rows on Mobile, 1 Row on Desktop) -->
+      <!-- 5 SLIDES NAVIGATION (2 Clean Rows on Mobile, 1 Row on Desktop) -->
       <nav class="grid grid-cols-6 lg:flex bg-slate-100 p-1.5 rounded-xl gap-1.5 w-full lg:w-auto mt-1 lg:mt-0">
         <button type="button" onclick="switchTab('home')" id="btn-home" class="tab-btn tab-active col-span-2 lg:flex-initial text-center px-2 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer">
           1. Voter Search
@@ -64,7 +63,7 @@
       <div class="manifesto-navy rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border-2 border-amber-400/60">
         <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 relative z-10">
           
-          <!-- Portrait Photo Frame (Face & Hair Fully Visible) -->
+          <!-- Portrait Photo Frame -->
           <div class="relative shrink-0 flex flex-col items-center">
             <div class="w-44 h-48 sm:w-48 sm:h-52 rounded-2xl border-4 border-amber-400 overflow-hidden bg-white shadow-xl flex items-center justify-center relative z-10">
               <img src="candidate.jpg" alt="CS Pandey Santosh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" style="object-position: center 22%; transform: scale(1.18);">
@@ -274,7 +273,6 @@
         </p>
       </div>
 
-      <!-- Short Steps -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-amber-200/70 space-y-5">
         <h3 class="text-lg font-extrabold text-[#071936]">How to Cast Your Vote Online (6 Quick Steps)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -310,7 +308,6 @@
           </div>
         </div>
 
-        <!-- Things Required & Points to Remember -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-slate-200">
           <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5">
             <h4 class="font-extrabold text-[#071936] text-sm uppercase tracking-wider mb-2.5">📋 Things to Keep Ready</h4>
@@ -332,7 +329,6 @@
           </div>
         </div>
 
-        <!-- YouTube Video Link -->
         <div class="manifesto-navy rounded-2xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-amber-400">
           <div>
             <span class="manifesto-gold-text text-xs font-bold uppercase tracking-wider">Official Video Tutorial</span>
@@ -382,7 +378,6 @@
           </div>
         </div>
 
-        <!-- Mandatory Documents & Key Points -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4 border-t border-slate-200">
           <div class="bg-emerald-50/80 border border-emerald-300 rounded-2xl p-5">
             <h4 class="font-extrabold text-[#071936] text-sm uppercase tracking-wider mb-2.5">🪪 Mandatory Documents Required</h4>
@@ -403,7 +398,6 @@
           </div>
         </div>
 
-        <!-- YouTube Video Link -->
         <div class="manifesto-navy rounded-2xl p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4 border border-amber-400">
           <div>
             <span class="manifesto-gold-text text-xs font-bold uppercase tracking-wider">Official Video Tutorial</span>
@@ -468,7 +462,6 @@
   </div>
 
   <script>
-    // ALL 41 BOOTHS WITH EXACT LATITUDE & LONGITUDE FOR REAL DISTANCE CALCULATION
     const BOOTHS = [
       { code: "N-1", city: "New Delhi", pin: "110005", lat: 28.6465, lng: 77.1818, address: "Northern India Regional Office of the ICSI, ICSI-NIRC Premises, Plot No. 4 Prasad Nagar, New Delhi 110005" },
       { code: "N-2", city: "New Delhi", pin: "110065", lat: 28.5608, lng: 77.2695, address: "Kasturba Balika Vidyalaya, Ishwar Nagar, New Delhi 110065" },
@@ -528,17 +521,33 @@
       { no: 12, title: "Empowering Regional Councils & Chapters", desc: "Modernised guidelines granting greater functional autonomy and operational clarity to Chapters." }
     ];
 
-    let VOTERS = [
-      { mem: "ACS-59386", name: "AAYUSHI", city: "CHANDIGARH", addr: "BAROTA FINANCE LIMITED, MANIMAJARA, CHANDIGARH-160101", booth: "N-26" },
-      { mem: "FCS-11284", name: "ANJALI", city: "CHANDIGARH", addr: "2467 SECTOR 40-C, CHANDIGARH-160036", booth: "N-26" },
-      { mem: "ACS-76207", name: "AARTI", city: "DELHI", addr: "INNEFU LABS LIMITED, NETAJI SUBHASH PLACE, PITAMPURA, DELHI-110034", booth: "N-1" }
-    ];
+    // FAST ON-DEMAND VOTER DATA LOADER
+    let VOTERS = [];
+    let votersLoaded = false;
+    let votersLoading = false;
     let currentMatches = [];
 
-    fetch('voters.json')
-      .then(res => res.ok ? res.json() : null)
-      .then(data => { if (data && Array.isArray(data) && data.length > 0) VOTERS = data; })
-      .catch(() => {});
+    function loadVotersData() {
+      if (votersLoaded || votersLoading) return;
+      votersLoading = true;
+      fetch('voters.json')
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (data && Array.isArray(data) && data.length > 0) {
+            VOTERS = data;
+            votersLoaded = true;
+            if (document.getElementById('voterSearchInput').value.trim().length >= 2) {
+              searchVoters();
+            }
+          }
+        })
+        .catch(() => {})
+        .finally(() => { votersLoading = false; });
+    }
+
+    // Download voters.json in background 1.2s AFTER page is visible
+    window.addEventListener('load', () => setTimeout(loadVotersData, 1200));
+    document.getElementById('voterSearchInput').addEventListener('focus', loadVotersData);
 
     function switchTab(tab) {
       ['home', 'booths', 'nearest', 'evoting', 'boothvoting'].forEach(t => {
@@ -553,18 +562,31 @@
     }
 
     function searchVoters() {
+      loadVotersData();
       const q = document.getElementById('voterSearchInput').value.trim().toLowerCase();
       const container = document.getElementById('voterResults');
       if (q.length < 2) { container.innerHTML = ''; return; }
 
+      if (!votersLoaded) {
+        container.innerHTML = `<p class="text-sm text-slate-500 p-3 text-center">⏳ Loading electoral roll, please wait a moment...</p>`;
+        return;
+      }
+
       const cleanQ = q.replace(/-/g, '');
-      currentMatches = VOTERS.filter(v => 
-        (v.name && v.name.toLowerCase().includes(q)) || 
-        (v.mem && v.mem.toLowerCase().replace(/-/g, '').includes(cleanQ))
-      ).slice(0, 20);
+      currentMatches = [];
+
+      for (let i = 0; i < VOTERS.length; i++) {
+        const v = VOTERS[i];
+        const mem = Array.isArray(v) ? v[0] : v.mem;
+        const name = Array.isArray(v) ? v[1] : v.name;
+        if ((name && name.toLowerCase().includes(q)) || (mem && mem.toLowerCase().replace(/-/g, '').includes(cleanQ))) {
+          currentMatches.push(Array.isArray(v) ? { mem: v[0], name: v[1], city: v[2], addr: v[3], booth: v[4] } : v);
+          if (currentMatches.length >= 20) break;
+        }
+      }
 
       if (currentMatches.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500 p-3 text-center">No matching member found for "<strong>${q}</strong>". Try searching by Membership Number (e.g. 11284) or use the <strong>Nearest Booth</strong> tab.</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500 p-3 text-center">No matching member found for "<strong>${q}</strong>". Try searching by Membership Number or use the <strong>Nearest Booth</strong> tab.</p>`;
         return;
       }
 
@@ -627,7 +649,6 @@
       `).join('');
     }
 
-    // HAVERSINE DISTANCE CALCULATION (IN KM)
     function getDistanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
